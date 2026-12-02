@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Do stars shine brighter on Christmas Day? | NBA scoring, 2000–2025</title>
+<meta name="description" content="Every NBA Christmas Day performance since 2000, compared with how the same players scored the rest of those seasons.">
+<meta property="og:title" content="Do stars shine brighter on Christmas Day?">
+<meta property="og:description" content="108 games, 26 Christmases, 118 players. An interactive story of NBA scoring on December 25.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23ffc94a'/%3E%3C/svg%3E">
+<style>
+:root{
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Inter,"Segoe UI",Roboto,Arial,sans-serif;
+  --ease:cubic-bezier(.22,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);background:#000;color:#f5f5f7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums}
+a{color:inherit}
+b,strong{font-weight:650}
+.dark{--bg:#000;--bg2:#0c0c0e;--fg:#f5f5f7;--muted:#a1a1a6;--faint:#6e6e73;--line:rgba(255,255,255,.16);--lit:#ffc94a;--lit-soft:rgba(255,201,74,.16);--dim:#6e9bff;--dim-soft:rgba(110,155,255,.16);--neutral:#6e6e73;--panel:#111113}
+.light{--bg:#f5f5f7;--bg2:#ffffff;--fg:#1d1d1f;--muted:#515154;--faint:#86868b;--line:rgba(0,0,0,.14);--lit:#a35f00;--lit-soft:rgba(224,150,0,.16);--dim:#2456d1;--dim-soft:rgba(36,86,209,.12);--neutral:#aeaeb2;--panel:#ffffff}
+section,header.hero{background:var(--bg);color:var(--fg);position:relative}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.narrow{max-width:760px}
+.center{text-align:center}
+.center .lede{margin-left:auto;margin-right:auto}
+.pad{padding:clamp(88px,14vw,168px) 0 clamp(40px,6vw,72px)}
+.title{font-size:clamp(2.25rem,5.6vw,4.6rem);font-weight:700;letter-spacing:-.04em;line-height:1.03;margin:0 0 .45em;text-wrap:balance}
+.lede{font-size:clamp(1.1rem,1.9vw,1.45rem);line-height:1.42;color:var(--muted);max-width:36em;margin:0 0 1em;text-wrap:pretty}
+.lede b{color:var(--fg)}
+.lit{color:var(--lit)} .dimc{color:var(--dim)}
+:focus-visible{outline:2px solid var(--lit);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 12px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;height:48px;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(20px,calc((100vw - 1160px)/2 + 24px));background:rgba(0,0,0,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);color:#f5f5f7;font-size:.8rem}
+.nav .brand{text-decoration:none;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.nav .links{display:flex;gap:22px}
+.nav .links a{text-decoration:none;color:#d2d2d7;transition:color .2s}
+.nav .links a:hover{color:#fff}
+.progress{position:absolute;left:0;bottom:0;height:1px;width:100%;background:#ffc94a;transform-origin:left;transform:scaleX(0)}
+@media(max-width:640px){.nav .links a:not(:last-child){display:none}.nav .brand{font-size:.78rem}}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;
+  background:radial-gradient(1100px 560px at 50% -8%,rgba(255,201,74,.13),transparent 70%),#000}
+.hero-inner{padding:96px 24px 120px;max-width:1100px}
+.spot{font-size:clamp(3.1rem,10.5vw,9.4rem);font-weight:750;letter-spacing:-.055em;line-height:.94;margin:0 0 .35em;text-wrap:balance;
+  color:#fff;
+  background-image:radial-gradient(circle var(--sr,600px) at var(--sx,50%) var(--sy,50%),#ffecb0 0%,#fff 17%,rgba(255,255,255,.95) 32%,rgba(255,255,255,.46) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@supports not ((background-clip:text) or (-webkit-background-clip:text)){.spot{-webkit-text-fill-color:#fff}}
+.hero-sub,.hero-facts{opacity:0;animation:rise 1.1s var(--ease) 1.7s forwards}
+.hero-facts{animation-delay:2s}
+.hero-sub{font-size:clamp(1.15rem,2.2vw,1.65rem);color:#d2d2d7;max-width:30em;margin:0 auto .9em;line-height:1.35;text-wrap:balance}
+.hero-facts{font-size:1rem;color:#86868b;margin:0}
+.hero-facts b{color:#f5f5f7}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cue{position:absolute;left:50%;bottom:28px;width:28px;height:28px;margin-left:-14px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;text-decoration:none}
+.cue span{width:7px;height:7px;border-right:1.5px solid #d2d2d7;border-bottom:1.5px solid #d2d2d7;transform:rotate(45deg) translate(-1px,-1px)}
+
+/* moments */
+.moments{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.moments li{display:grid;grid-template-columns:minmax(150px,230px) 1fr 3.2rem;gap:16px;align-items:center}
+.moments .who{font-size:1.02rem;font-weight:600;letter-spacing:-.01em}
+.moments .who small{display:block;font-weight:400;color:var(--muted);font-size:.84rem;margin-top:2px}
+.moments .track{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.moments .fill{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,rgba(255,201,74,.35),var(--lit));box-shadow:0 0 16px rgba(255,201,74,.45);transition:width 1.4s var(--ease)}
+.moments .val{font-size:1.6rem;font-weight:700;letter-spacing:-.03em;text-align:right}
+.moments.in .fill{width:var(--w)}
+.bridge{margin:clamp(56px,9vw,110px) auto 0;font-size:clamp(1.4rem,3vw,2.2rem);font-weight:650;letter-spacing:-.03em;line-height:1.15;text-align:center;max-width:20em;text-wrap:balance;padding-bottom:clamp(72px,10vw,140px)}
+@media(max-width:640px){.moments li{grid-template-columns:1fr 2.6rem;gap:6px 12px}.moments .track{grid-column:1/-1;order:3}.moments .val{font-size:1.3rem}}
+
+/* method */
+.duel{max-width:760px;margin:10px auto 0;padding:32px 34px;background:var(--bg2);border-radius:28px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 60px -30px rgba(0,0,0,.25)}
+.duel .row{display:grid;grid-template-columns:150px 1fr 4rem;gap:16px;align-items:center;margin:14px 0}
+.duel .lab{color:var(--muted);font-size:1rem}
+.duel .bar{height:30px;border-radius:10px;background:rgba(0,0,0,.05);overflow:hidden}
+.duel .bar i{display:block;height:100%;width:0;border-radius:10px;transition:width 1.3s var(--ease)}
+.duel .bar i.n{background:var(--neutral)} .duel .bar i.x{background:var(--lit)}
+.duel .num{font-size:1.7rem;font-weight:700;letter-spacing:-.03em;text-align:right}
+.duel .delta{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.duel .delta span{color:var(--muted)}
+.duel .delta strong{font-size:2.4rem;letter-spacing:-.04em;color:var(--lit)}
+.duel.in .bar i{width:var(--w)}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin-top:clamp(48px,7vw,88px);padding-bottom:clamp(88px,12vw,160px)}
+.rules h3{font-size:1.25rem;letter-spacing:-.02em;margin:0 0 8px}
+.rules p{margin:0;color:var(--muted);line-height:1.5}
+@media(max-width:800px){.rules{grid-template-columns:1fr}.duel .row{grid-template-columns:1fr 3.6rem}.duel .lab{grid-column:1/-1;margin-bottom:-8px}}
+
+/* scrollytelling */
+.scrolly{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
+.steps{padding-bottom:22svh}
+.step{min-height:78svh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
+.step.on{opacity:1}
+.step h3{font-size:clamp(1.65rem,3vw,2.55rem);font-weight:700;letter-spacing:-.035em;line-height:1.08;margin:0 0 14px;text-wrap:balance}
+.step p{font-size:clamp(1.05rem,1.5vw,1.25rem);color:var(--muted);line-height:1.45;max-width:25em;margin:0}
+.step p b{color:var(--fg)}
+.viz{--vh:min(700px,calc(100svh - 112px));height:var(--vh);position:sticky;top:calc(50svh - var(--vh)/2 + 12px)}
+.viz svg{display:block;width:100%;height:100%;overflow:visible}
+.scrolly-end{height:clamp(40px,8vw,100px)}
+@media(max-width:900px){
+  .scrolly{grid-template-columns:1fr;gap:0}
+  .steps,.viz{grid-area:1/1}
+  .viz{--vh:44svh;align-self:start;top:48px;z-index:2;background:var(--bg);margin:0 -24px;padding:8px 14px 0;width:auto;height:var(--vh);border-bottom:1px solid var(--line)}
+  .steps{padding-top:calc(44svh + 36px);padding-bottom:42svh}
+  .step{min-height:58svh;justify-content:flex-start;padding:4svh 0 0}
+  .step h3{font-size:1.55rem}
+}
+
+/* chart primitives */
+.axis text,.lbl{fill:var(--muted);font-size:11.5px;font-family:var(--sans)}
+.axis line,.axis path,.grid{stroke:var(--line);fill:none}
+.zero{stroke:var(--fg);stroke-opacity:.5;stroke-dasharray:3 4}
+.dot{fill:var(--neutral);transition:transform 1.15s var(--ease),fill .7s,opacity .7s;transition-delay:calc(var(--i)*3ms),0s,0s;cursor:default}
+.dot:hover{stroke:var(--fg);stroke-width:1.6}
+.s2 .dot.up{fill:var(--lit)} .s2 .dot.down{fill:var(--dim)}
+.dots-svg .axis,.dots-svg .cnt,.dots-svg .pool{opacity:0;transition:opacity .7s}
+.dots-svg.s1 .axis{opacity:1} .dots-svg.s2 .cnt{opacity:1} .dots-svg.s3 .pool{opacity:1}
+.cnt text.big{font-size:clamp(26px,3.6vw,44px);font-weight:700;letter-spacing:-.03em}
+.cnt text.sm{font-size:13px;fill:var(--muted)}
+.pool text{fill:var(--fg);font-size:13px;font-weight:600}
+.pool line{stroke:var(--fg);stroke-width:2}
+.sdot{transition:transform 1.1s var(--ease),fill .6s,opacity .6s,r .6s;cursor:default}
+.sdot:hover{stroke:var(--fg);stroke-width:1.6}
+.sc-label{font-size:12.5px;font-weight:600;fill:var(--fg);transition:transform 1.1s var(--ease),opacity .6s;pointer-events:none}
+.region{fill:var(--lit);fill-opacity:.1;opacity:0;transition:opacity .7s}
+.region-lbl{font-size:12.5px;fill:var(--lit);font-weight:600;opacity:0;transition:opacity .7s}
+.row-dim{opacity:.34} .row{transition:opacity .5s}
+.hl-glow{filter:drop-shadow(0 0 6px var(--lit))}
+.ci{stroke-width:2.2;stroke-linecap:round}
+.ci.up{stroke:var(--lit)} .ci.down{stroke:var(--dim)}
+.pt.up{fill:var(--lit);stroke:var(--lit)} .pt.down{fill:var(--dim);stroke:var(--dim)}
+.pt.ring{fill:var(--bg)} .pt{stroke-width:2}
+.nm{font-size:11px;fill:var(--muted);transition:fill .4s}
+.nm.hi{fill:var(--fg);font-weight:650;font-size:12.5px}
+.legend{font-size:12px;fill:var(--muted)}
+.gbar{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .9s var(--ease)}
+.in .gbar,.bars-now .gbar{transform:scaleY(1)}
+.gbar.up{fill:var(--lit)} .gbar.down{fill:var(--dim)}
+.base{stroke:var(--fg);stroke-width:2;stroke-linecap:round}
+.gval{fill:var(--fg);font-size:11.5px;font-weight:650;text-anchor:middle;paint-order:stroke;stroke:var(--bg2);stroke-width:3.5px;stroke-linejoin:round}
+.xl{fill:var(--muted);font-size:11px;text-anchor:middle}
+
+/* tooltip */
+#tip{position:fixed;z-index:90;pointer-events:none;background:rgba(28,28,30,.96);color:#f5f5f7;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;font-size:.82rem;line-height:1.35;max-width:240px;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+#tip.on{opacity:1;transform:none}
+#tip b{display:block;font-size:.92rem;margin-bottom:2px}
+#tip .u{color:#ffc94a} #tip .d{color:#8fb0ff} #tip .m{color:#a1a1a6}
+
+/* spotlights */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.4vw,28px);padding-bottom:clamp(88px,12vw,160px)}
+.card{background:var(--bg2);border-radius:28px;padding:clamp(22px,3vw,34px);box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 60px -34px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:clamp(1.4rem,2.2vw,1.85rem);letter-spacing:-.03em;margin:0}
+.card .tag{color:var(--muted);margin:0 0 10px}
+.card .stats{display:flex;gap:clamp(14px,3vw,30px);flex-wrap:wrap;margin:6px 0 10px}
+.card .stats div{display:flex;flex-direction:column}
+.card .stats b{font-size:clamp(1.5rem,2.6vw,2.1rem);letter-spacing:-.04em;line-height:1.05}
+.card .stats span{font-size:.8rem;color:var(--muted)}
+.card .note{color:var(--muted);line-height:1.45;margin:0 0 6px;font-size:.98rem}
+.card .gc{height:240px;margin-top:auto}
+.gc svg{width:100%;height:100%;display:block;overflow:visible}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+
+/* minutes */
+.pair{display:flex;justify-content:center;gap:clamp(28px,7vw,96px);margin:10px 0 clamp(40px,6vw,72px);flex-wrap:wrap}
+.pair div{text-align:center}
+.pair b{display:block;font-size:clamp(3rem,8vw,6.2rem);font-weight:750;letter-spacing:-.05em;line-height:1}
+.pair span{color:var(--muted)}
+.mscatter{height:min(520px,70svh);max-width:900px;margin:0 auto;padding-bottom:clamp(72px,10vw,140px);box-sizing:content-box}
+.mscatter svg{width:100%;height:100%;display:block;overflow:visible}
+
+/* explorer */
+.tools{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin:6px 0 22px}
+.tools label{display:flex;flex-direction:column;gap:6px;font-size:.82rem;color:var(--muted)}
+.tools label span{white-space:nowrap}
+.tools output{color:var(--fg);font-weight:650}
+.tools input[type=search],.tools select{font:inherit;font-size:1rem;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:180px}
+.tools input[type=range]{width:170px;accent-color:#a35f00}
+.tools .chk{flex-direction:row;align-items:center;gap:8px;font-size:.95rem;padding-bottom:10px}
+.explorer{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;padding-bottom:clamp(88px,12vw,160px)}
+.tblwrap{max-height:min(720px,80svh);overflow:auto;border-radius:20px;background:var(--bg2);box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 60px -34px rgba(0,0,0,.25)}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th{position:sticky;top:0;background:var(--bg2);text-align:left;font-weight:600;color:var(--muted);font-size:.78rem;padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line)}
+tr.r{cursor:pointer} tr.r:hover td{background:rgba(0,0,0,.035)}
+tr.r[aria-selected=true] td{background:var(--lit-soft)}
+th.c{text-align:center}
+td.nm2{font-weight:600;min-width:178px} td.n{text-align:right}
+.bx{position:relative;height:14px;width:150px;min-width:110px}
+.bx::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--line)}
+.bx i{position:absolute;top:2px;height:10px;border-radius:5px}
+.bx i.up{left:50%;background:var(--lit)} .bx i.down{right:50%;background:var(--dim)}
+.pill{display:inline-block;font-size:.72rem;font-weight:650;padding:2px 8px;border-radius:99px;background:var(--lit-soft);color:var(--fg)}
+.empty{padding:36px;text-align:center;color:var(--muted)}
+.panel{scroll-margin-top:64px;position:sticky;top:68px;background:var(--bg2);border-radius:28px;padding:clamp(20px,2.6vw,30px);box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 60px -34px rgba(0,0,0,.28)}
+.panel h3{font-size:1.7rem;letter-spacing:-.035em;margin:0 0 2px}
+.panel .big{font-size:clamp(2.6rem,5vw,3.8rem);font-weight:750;letter-spacing:-.05em;line-height:1.05;margin:6px 0}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:12px 0 4px;font-size:.95rem}
+.panel dt{color:var(--muted)} .panel dd{margin:0;font-weight:600;text-align:right}
+.panel .verdict{color:var(--muted);font-size:.95rem;line-height:1.4;margin:8px 0 8px}
+.panel .gc{height:230px}
+@media(max-width:900px){.explorer{grid-template-columns:1fr}.panel{position:static;order:-1}}
+
+/* verified */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.4vw,28px);margin:20px 0 clamp(56px,8vw,96px)}
+.fact{background:var(--panel);border-radius:24px;padding:26px 22px}
+.fact b{display:block;white-space:nowrap;font-size:clamp(1.9rem,3.1vw,2.7rem);font-weight:750;letter-spacing:-.045em;line-height:1.05;color:var(--lit)}
+.fact p{margin:10px 0 0;color:var(--muted);font-size:.95rem;line-height:1.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);padding-bottom:clamp(40px,6vw,72px)}
+.two h3{font-size:1.5rem;letter-spacing:-.03em;margin:0 0 14px}
+.two ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.two li{color:var(--muted);line-height:1.5}
+.two li b{color:var(--fg)}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.dl a{display:inline-block;padding:10px 16px;border-radius:99px;border:1px solid var(--line);text-decoration:none;font-size:.92rem;transition:background .2s}
+.dl a:hover{background:rgba(255,255,255,.08)}
+footer{background:#000;color:#86868b;font-size:.85rem;padding:32px 0 56px;border-top:1px solid rgba(255,255,255,.1)}
+footer p{margin:0 0 6px;max-width:60em}
+@media(max-width:900px){.facts{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+@media(max-width:520px){.facts{grid-template-columns:1fr}}
+noscript{display:block;padding:120px 24px;text-align:center;color:#d2d2d7}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-delay:0s!important}
+  .step{opacity:1}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#explore">Skip to the player explorer</a>
+<nav class="nav" aria-label="Sections">
+  <a class="brand" href="#top">Christmas Day, by the numbers</a>
+  <div class="links"><a href="#stage">The story</a><a href="#stars">The stars</a><a href="#explore">Explore</a><a href="#verified">How we know</a></div>
+  <i class="progress" id="progress"></i>
+</nav>
+<div id="tip" role="tooltip"></div>
+<noscript>This story needs JavaScript. The underlying data is available as CSV files in the data folder.</noscript>
+
+<header class="hero dark" id="top">
+  <div class="hero-inner">
+    <h1 class="spot" id="spot">Do stars shine brighter on Christmas Day?</h1>
+    <p class="hero-sub">We compared every Christmas performance since 2000 with how the same players scored the rest of those seasons.</p>
+    <p class="hero-facts"><b data-bind="meta.games"></b> games across <b data-bind="meta.christmases"></b> Christmases. <b data-bind="meta.eligible"></b> players with at least five appearances.</p>
+  </div>
+  <a class="cue" href="#stage" aria-label="Scroll to the story"><span></span></a>
+</header>
+
+<section class="dark" id="stage">
+  <div class="wrap center pad">
+    <h2 class="title">Christmas Day makes legends.</h2>
+    <p class="lede">The league puts its biggest stars on five stages every December 25. These are the highest-scoring nights since 2000.</p>
+  </div>
+  <div class="wrap narrow">
+    <ol class="moments" id="moments" aria-label="Highest-scoring Christmas Day games since 2000"></ol>
+    <p class="bridge">A big night is not the same as a bigger night than usual. To find that, we need a fair comparison.</p>
+  </div>
+</section>
+
+<section class="light" id="method">
+  <div class="wrap center pad">
+    <h2 class="title">Compare every player with himself.</h2>
+    <p class="lede">In the seasons he played on Christmas, Carmelo Anthony scored <b data-bind="player:Carmelo Anthony.np" data-fmt="1"></b> points on a normal night. On Christmas itself, <b data-bind="player:Carmelo Anthony.xp" data-fmt="1"></b>.</p>
+  </div>
+  <div class="wrap">
+    <div class="duel" id="duel">
+      <div class="row"><span class="lab">Normal nights</span><div class="bar"><i class="n" id="duel-n"></i></div><span class="num" data-bind="player:Carmelo Anthony.np" data-fmt="1"></span></div>
+      <div class="row"><span class="lab">Christmas Day</span><div class="bar"><i class="x" id="duel-x"></i></div><span class="num" data-bind="player:Carmelo Anthony.xp" data-fmt="1"></span></div>
+      <div class="delta"><span>Change in points per game</span><strong data-bind="player:Carmelo Anthony.b" data-fmt="pct0"></strong></div>
+    </div>
+    <div class="rules">
+      <div><h3>Same seasons only</h3><p>A player’s baseline counts only the seasons in which he played on December 25.</p></div>
+      <div><h3>Christmas stays out of the baseline</h3><p>The baseline is every other regular-season game, so a night is never compared with itself.</p></div>
+      <div><h3>Five games minimum</h3><p>With fewer appearances there is too little to judge. <span data-bind="meta.eligible"></span> players clear the bar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="headline">
+  <div class="wrap center pad">
+    <h2 class="title">So do stars shine brighter? As a group, no.</h2>
+    <p class="lede">Scroll to watch every player settle into place.</p>
+  </div>
+  <div class="wrap scrolly" id="sc-dots">
+    <div class="steps">
+      <div class="step"><h3><span data-bind="meta.eligible"></span> players.</h3><p>Each has played on Christmas at least five times since 2000.</p></div>
+      <div class="step"><h3>One dot each.</h3><p>Where a dot lands shows how much more, or less, that player scored on Christmas than on his normal nights.</p></div>
+      <div class="step"><h3>Brighter or dimmer.</h3><p><b data-bind="pooled.up"></b> players scored more on Christmas. <b data-bind="pooled.down"></b> scored less.</p></div>
+      <div class="step"><h3>Add it up and the glow fades a little.</h3><p>Together they scored <b data-bind="pooled.xmas_ppg" data-fmt="2"></b> points per game on Christmas. Their normal scoring says to expect <b data-bind="pooled.expected_ppg" data-fmt="2"></b>. That is <b data-bind="pooled.pct" data-fmt="abs1"></b>% lower.</p></div>
+    </div>
+    <div class="viz" id="viz-dots"></div>
+  </div>
+  <div class="scrolly-end"></div>
+</section>
+
+<section class="light" id="noise">
+  <div class="wrap center pad">
+    <h2 class="title">The loudest results are the least reliable.</h2>
+    <p class="lede">A few baskets are a huge swing for a bench player and a small one for a star.</p>
+  </div>
+  <div class="wrap scrolly" id="sc-noise">
+    <div class="steps">
+      <div class="step"><h3>Where the edges come from.</h3><p>Each player sits by how much he normally scores, left to right, and by how much his Christmas scoring changed, bottom to top.</p></div>
+      <div class="step"><h3>The biggest swings belong to role players.</h3><p><b data-bind="derived.under12"></b> of the 20 largest swings, up or down, come from players averaging under 12 points. Small averages move a long way on a few baskets.</p></div>
+      <div class="step"><h3>Scoring stars are steadier.</h3><p>Among the <b data-bind="pooled.n_star"></b> players who average 15 or more, the swings shrink. These are the ones worth a closer look.</p></div>
+    </div>
+    <div class="viz" id="viz-noise"></div>
+  </div>
+  <div class="scrolly-end"></div>
+</section>
+
+<section class="dark" id="stars">
+  <div class="wrap center pad">
+    <h2 class="title">Now the stars, one by one.</h2>
+    <p class="lede">Each line is a 95% range for the true change. When it crosses zero, ordinary hot and cold nights can explain the result.</p>
+  </div>
+  <div class="wrap scrolly" id="sc-stars">
+    <div class="steps">
+      <div class="step"><h3>Most lines cross zero.</h3><p>Of <b data-bind="pooled.n_star"></b> established scorers, only <b data-bind="pooled.n_star_sig"></b> have a range that stays on one side.</p></div>
+      <div class="step"><h3>Carmelo Anthony is the clearest riser.</h3><p><b data-bind="player:Carmelo Anthony.b" data-fmt="pct1"></b> over <span data-bind="player:Carmelo Anthony.gp"></span> games. His range just clears zero, and he played <b data-bind="player:Carmelo Anthony.mr" data-fmt="mins"></b> more minutes than usual.</p></div>
+      <div class="step"><h3>Leaning bright.</h3><p>Nikola Jokić (<b data-bind="player:Nikola Jokić.b" data-fmt="pct1"></b>) and Kyrie Irving (<b data-bind="player:Kyrie Irving.b" data-fmt="pct1"></b>) point the same way, but their ranges touch zero.</p></div>
+      <div class="step"><h3>The most-watched careers are flat.</h3><p>LeBron James, <span data-bind="player:LeBron James.gp"></span> games: <b data-bind="player:LeBron James.b" data-fmt="pct1"></b>. Kobe Bryant, <span data-bind="player:Kobe Bryant.gp"></span> games: <b data-bind="player:Kobe Bryant.b" data-fmt="pct1"></b>.</p></div>
+      <div class="step"><h3>Two stars clearly dim.</h3><p>Dwight Howard (<b data-bind="player:Dwight Howard.b" data-fmt="pct1"></b> over <span data-bind="player:Dwight Howard.gp"></span> games) and Stephen Curry (<b data-bind="player:Stephen Curry.b" data-fmt="pct1"></b> over <span data-bind="player:Stephen Curry.gp"></span>). Both ranges sit entirely below zero.</p></div>
+      <div class="step"><h3>Three of <span data-bind="pooled.n_star"></span> is close to what luck alone would give.</h3><p>Test enough players and a few will look unusual by chance. Here we would expect about <b data-bind="derived.chance_star"></b>, so treat even these three results with care.</p></div>
+    </div>
+    <div class="viz" id="viz-stars"></div>
+  </div>
+  <div class="scrolly-end"></div>
+</section>
+
+<section class="light" id="spotlights">
+  <div class="wrap center pad">
+    <h2 class="title">Four players, game by game.</h2>
+    <p class="lede">Bars are Christmas points. The line marks that player’s normal scoring in the same season.</p>
+  </div>
+  <div class="wrap"><div class="cards" id="cards"></div></div>
+</section>
+
+<section class="dark" id="minutes">
+  <div class="wrap center pad">
+    <h2 class="title">Minutes tell part of the story.</h2>
+    <p class="lede">On average, players log the same minutes on Christmas as on any night. But those who played more than usual scored more.</p>
+  </div>
+  <div class="wrap">
+    <div class="pair">
+      <div><b data-count="pooled.normal_mpg" data-dec="1"></b><span>minutes on a normal night</span></div>
+      <div><b class="lit" data-count="pooled.xmas_mpg" data-dec="1"></b><span>minutes on Christmas</span></div>
+    </div>
+    <div class="mscatter" id="mscatter"></div>
+  </div>
+</section>
+
+<section class="light" id="explore">
+  <div class="wrap center pad">
+    <h2 class="title">Find your player.</h2>
+    <p class="lede">Search, filter and sort all <span data-bind="meta.eligible"></span> players, then select one to see every Christmas game.</p>
+  </div>
+  <div class="wrap">
+    <div class="tools">
+      <label>Player<input type="search" id="q" placeholder="Search by name" autocomplete="off"></label>
+      <label>Sort by<select id="sort"><option value="b-desc">Biggest boost</option><option value="b-asc">Biggest drop</option><option value="gp-desc">Most Christmas games</option><option value="np-desc">Highest normal scoring</option><option value="z-desc">Clearest difference</option></select></label>
+      <label><span>Normal scoring at least <output id="npout">0</output> points</span><input type="range" id="npmin" min="0" max="25" step="1" value="0"></label>
+      <label>Christmas games at least<select id="gpmin"><option value="5">5</option><option value="7">7</option><option value="10">10</option><option value="12">12</option></select></label>
+      <label class="chk"><input type="checkbox" id="onlysig"> Only clear differences</label>
+    </div>
+    <div class="explorer">
+      <div class="tblwrap"><table aria-label="Players"><thead><tr><th>Player</th><th class="n">Games</th><th class="n">Normal</th><th class="n">Christmas</th><th class="c">Change</th><th class="n">%</th></tr></thead><tbody id="tbody"></tbody></table><div class="empty" id="empty" hidden>No players match. Loosen a filter.</div></div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="verified">
+  <div class="wrap center pad">
+    <h2 class="title">Every number was checked.</h2>
+    <p class="lede">The story is only as good as the data under it. Here is how we tested it.</p>
+  </div>
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact"><b><span data-count="meta.games"></span> of <span data-count="meta.games"></span></b><p>Christmas games match the official final score, 2000 to 2025, when each team’s player points are added up.</p></div>
+      <div class="fact"><b>0 of <span data-count="meta.eligible"></span></b><p>mismatches when every ranking was recalculated independently of the main script.</p></div>
+      <div class="fact"><b>40 of 40</b><p>hand checks against Basketball Reference for the four most extreme players: 20 games and 20 season totals.</p></div>
+      <div class="fact"><b>11</b><p>stars’ career Christmas totals, including LeBron James and Kevin Durant, match NBA.com’s records.</p></div>
+    </div>
+    <div class="two">
+      <div>
+        <h3>What this can’t tell you</h3>
+        <ul>
+          <li><b>Small samples.</b> Five to twenty games per player is not much, and one huge night moves an average a long way.</li>
+          <li><b>Christmas is special.</b> Opponents are strong and the games are on national television, so this is not a controlled experiment.</li>
+          <li><b>Scoring only.</b> A star can shine through passing, rebounding or defense and never show up here.</li>
+          <li><b>Many comparisons.</b> Across <span data-bind="meta.eligible"></span> players about <b data-bind="derived.chance_all"></b> would look unusual by chance. We found <b data-bind="pooled.n_sig"></b>.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>How it was built</h3>
+        <ul>
+          <li>Regular-season player game logs from NBA Stats, 2000–01 to 2025–26.</li>
+          <li>Christmas games are those dated December 25 from 2000 through 2025.</li>
+          <li>A player’s normal scoring is every non-Christmas game in the seasons he played on Christmas.</li>
+          <li>Intervals use each player’s own game-to-game scoring spread.</li>
+        </ul>
+        <div class="dl" id="dl"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><p>Data: NBA Stats regular-season game logs. Checked against NBA.com records and Basketball Reference.</p><p id="built"></p></div></footer>
+
+<script>
+window.__DATA__=/*__DATA__*/null;
+</script>
+<script>
+(()=>{
+'use strict';
+const D=window.__DATA__;
+if(!D){document.body.insertAdjacentHTML('afterbegin','<p style="padding:120px 24px;text-align:center">Data missing. Run build_dashboard.py.</p>');return;}
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const S=(tag,attrs={},parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs){const v=attrs[k];if((k==='fill'||k==='stroke')&&String(v).startsWith('var('))e.style[k]=v;else e.setAttribute(k,v);}if(parent)parent.appendChild(e);return e;};
+const lin=(d0,d1,r0,r1)=>v=>r0+(v-d0)/(d1-d0)*(r1-r0);
+const MINUS='\u2212';
+const pct=(n,d=1)=>(n>0?'+':n<0?MINUS:'')+Math.abs(n).toFixed(d)+'%';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P=D.players, byName=Object.fromEntries(P.map(p=>[p.name,p]));
+const size=el=>{const r=el.getBoundingClientRect();return{W:Math.max(280,Math.round(r.width)),H:Math.max(240,Math.round(r.height))};};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const opp=m=>m.includes(' vs. ')?'vs '+m.split(' vs. ')[1]:'at '+m.split(' @ ')[1];
+
+/* derived numbers quoted in the copy */
+const ext=[...P].sort((a,b)=>a.b-b.b), ext20=[...ext.slice(0,10),...ext.slice(-10)];
+const NSTAR=P.filter(p=>p.np>=D.meta.star_ppg).length;
+D.derived={under12:ext20.filter(p=>p.np<12).length,
+  chance_star:String(Math.round(NSTAR*.05)), chance_all:String(Math.round(P.length*.05))};
+
+/* data binding: data-bind="path" or "player:Name.field" */
+function lookup(path){
+  if(path.startsWith('player:')){const i=path.lastIndexOf('.');const p=byName[path.slice(7,i)];return p?p[path.slice(i+1)]:null;}
+  return path.split('.').reduce((o,k)=>o==null?o:o[k],D);
+}
+function fmtVal(v,f){
+  if(v==null)return '\u2013'; if(typeof v==='string'&&!f)return v;
+  switch(f){case '1':return (+v).toFixed(1);case '2':return (+v).toFixed(2);case 'pct0':return pct(v,0);case 'pct1':return pct(v,1);
+    case 'abs1':return Math.abs(v).toFixed(1);case 'mins':return Math.round((v-1)*100)+'%';default:return String(v);}
+}
+$$('[data-bind]').forEach(e=>e.textContent=fmtVal(lookup(e.dataset.bind),e.dataset.fmt));
+$('#built').textContent='Built '+D.meta.built+'. Regular season only.';
+
+/* tooltip */
+const tip=$('#tip');
+function tipShow(e,html){tip.innerHTML=html;tip.classList.add('on');tipMove(e);}
+function tipMove(e){const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+16,y=e.clientY+16;if(x+w>innerWidth-8)x=e.clientX-w-16;if(y+h>innerHeight-8)y=e.clientY-h-16;tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px';}
+function tipHide(){tip.classList.remove('on');}
+const tipPlayer=p=>`<b>${p.name}</b><span class="${p.b>=0?'u':'d'}">${pct(p.b)}</span> <span class="m">on Christmas</span><br><span class="m">${p.xp.toFixed(1)} vs ${p.np.toFixed(1)} points, ${p.gp} games</span>`;
+function hoverable(node,htmlFn){node.addEventListener('pointerenter',e=>tipShow(e,htmlFn()));node.addEventListener('pointermove',tipMove);node.addEventListener('pointerleave',tipHide);}
+
+/* nav progress */
+const prog=$('#progress');
+const onScroll=()=>{const h=document.documentElement;prog.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`;};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- hero spotlight ---------- */
+(function hero(){
+  const h=$('#spot'); const set=(x,y,r)=>{h.style.setProperty('--sx',x+'px');h.style.setProperty('--sy',y+'px');h.style.setProperty('--sr',r+'px');};
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(reduce){set(0,0,6000);return;}
+  let w=h.clientWidth,ht=h.clientHeight,cur={x:-300,y:ht*.5,r:Math.min(660,w*.62)},tgt={x:w*.5,y:ht*.5},phase='sweep',t0=null,raf;
+  const DUR=2600, ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  function frame(ts){
+    w=h.clientWidth;ht=h.clientHeight;
+    if(t0===null)t0=ts;
+    if(phase==='sweep'){
+      const t=Math.min(1,(ts-t0)/DUR);
+      cur.x=-300+(w+600)*ease(t);cur.y=ht*(.5+.18*Math.sin(t*Math.PI*2));
+      if(t>=1){phase=fine?'follow':'open';t0=ts;}
+    }else if(phase==='follow'){
+      cur.x+=(tgt.x-cur.x)*.12;cur.y+=(tgt.y-cur.y)*.12;
+    }else{
+      const t=Math.min(1,(ts-t0)/1200);cur.r=cur.r+(Math.max(w,ht)*2-cur.r)*ease(t)*.2;cur.x+=(w*.5-cur.x)*.1;cur.y+=(ht*.5-cur.y)*.1;
+      if(t>=1){set(cur.x,cur.y,cur.r);return;}
+    }
+    set(cur.x,cur.y,cur.r);raf=requestAnimationFrame(frame);
+  }
+  raf=requestAnimationFrame(frame);
+  if(fine)addEventListener('pointermove',e=>{const b=h.getBoundingClientRect();tgt.x=Math.min(b.width,Math.max(0,e.clientX-b.left));tgt.y=Math.min(b.height,Math.max(0,e.clientY-b.top));},{passive:true});
+  new IntersectionObserver(([en])=>{if(en.isIntersecting&&phase==='follow'){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);}else if(!en.isIntersecting){cancelAnimationFrame(raf);}}).observe(h);
+})();
+
+/* ---------- reveal helpers ---------- */
+const once=(els,cb,th=.35)=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cb(e.target);io.unobserve(e.target);}}),{threshold:th});els.forEach(e=>io.observe(e));};
+once($$('#moments,#duel'),el=>el.classList.add('in'),.3);
+once($$('[data-count]'),el=>{
+  const v=+lookup(el.dataset.count),dec=+(el.dataset.dec||0);
+  if(reduce){el.textContent=v.toFixed(dec);return;}
+  const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3);el.textContent=(v*e).toFixed(dec);if(k<1)requestAnimationFrame(f);})(t0);
+},.6);
+
+/* moments */
+(function(){
+  const ol=$('#moments'),max=Math.max(...D.top_games.map(g=>g.pts))*1.08;
+  ol.innerHTML=D.top_games.slice(0,8).map(g=>`<li><div class="who">${g.name}<small>${g.y} \u00b7 ${opp(g.m)}</small></div><div class="track"><span class="fill" style="--w:${(g.pts/max*100).toFixed(1)}%"></span></div><div class="val">${g.pts}</div></li>`).join('');
+})();
+/* duel */
+(function(){const c=byName['Carmelo Anthony'];if(!c)return;const m=Math.max(c.np,c.xp)*1.12;
+  $('#duel-n').style.setProperty('--w',(c.np/m*100)+'%');$('#duel-x').style.setProperty('--w',(c.xp/m*100)+'%');
+})();
+
+/* ---------- scrolly engine ---------- */
+function scrolly(root,onStep){
+  const steps=$$('.step',root);let cur=-1;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){const i=steps.indexOf(e.target);if(i!==cur){cur=i;steps.forEach((s,j)=>s.classList.toggle('on',j===i));onStep(i);}}
+  }),{rootMargin:matchMedia('(max-width:900px)').matches?'-60% 0px -20% 0px':'-42% 0px -42% 0px'});
+  steps.forEach(s=>io.observe(s));
+  steps[0].classList.add('on');onStep(0);
+  return()=>cur<0?0:cur;
+}
+const scenes=[];
+function mountScene(sectionSel,vizSel,Scene){
+  const host=$(vizSel),scene=Scene(host);
+  const getStep=scrolly($(sectionSel),i=>scene.step(i));
+  scenes.push(()=>{scene.draw();scene.step(getStep(),true);});
+}
+
+/* beeswarm */
+function beeswarm(xs,r){
+  const order=xs.map((_,i)=>i).sort((a,b)=>xs[a]-xs[b]),placed=[],out=new Array(xs.length);
+  for(const i of order){
+    let best=0;
+    for(let s=0;s<400;s++){
+      const off=s===0?0:(s%2?1:-1)*Math.ceil(s/2)*(r*.45);let ok=true;
+      for(const p of placed){const dx=p.x-xs[i];if(Math.abs(dx)<2*r){const dy=p.y-off;if(dx*dx+dy*dy<4*r*r){ok=false;break;}}}
+      if(ok){best=off;break;}
+    }
+    placed.push({x:xs[i],y:best});out[i]=best;
+  }
+  return out;
+}
+
+/* ---------- scene A: dots ---------- */
+function DotScene(host){
+  const svg=S('svg',{class:'dots-svg',role:'img','aria-label':`Dot plot of ${P.length} players by change in Christmas scoring`},host);
+  const gA=S('g',{class:'axis'},svg),gD=S('g',{},svg),gC=S('g',{class:'cnt'},svg),gP=S('g',{class:'pool'},svg);
+  const dots=P.map((p,i)=>{const c=S('circle',{class:'dot '+(p.b>=0?'up':'down'),r:5,cx:0,cy:0},gD);c.style.setProperty('--i',i);hoverable(c,()=>tipPlayer(p));return c;});
+  let W,H,pile,swarm,st=0,lay;
+  function draw(){
+    ({W,H}=size(host));svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const m={l:22,r:22},r=W<520?5.2:W<900?6.8:8.4,x=lin(-75,60,m.l,W-m.r);
+    const px=P.map(p=>x(p.b)),off=beeswarm(px,r),ext=Math.max(...off.map(Math.abs))+r;
+    const cy=H*.5-10,ay=Math.min(H-56,cy+ext+46),top=cy-ext;
+    swarm=P.map((p,i)=>[px[i],cy+off[i]]);
+    pile=P.map((p,i)=>{const a=i*2.39996,rad=Math.sqrt(i+.5)*r*1.22;return[x(0)+Math.cos(a)*rad,cy+Math.sin(a)*rad];});
+    dots.forEach(c=>c.setAttribute('r',r));
+    gA.innerHTML='';gC.innerHTML='';gP.innerHTML='';
+    S('line',{x1:m.l,x2:W-m.r,y1:ay,y2:ay},gA);
+    [-60,-40,-20,0,20,40,60].forEach(t=>{S('line',{x1:x(t),x2:x(t),y1:ay,y2:ay+5},gA);const tx=S('text',{x:x(t),y:ay+19,'text-anchor':'middle'},gA);tx.textContent=t===0?'0%':pct(t,0);});
+    S('line',{class:'zero',x1:x(0),x2:x(0),y1:top-8,y2:ay},gA);
+    const l1=S('text',{x:m.l,y:ay+42},gA);l1.textContent='Scored less on Christmas';
+    const l2=S('text',{x:W-m.r,y:ay+42,'text-anchor':'end'},gA);l2.textContent='Scored more';
+    const cyy=Math.max(34,top-74);
+    const c1=S('text',{class:'big',x:x(-38),y:cyy,'text-anchor':'middle',fill:'var(--dim)'},gC);c1.textContent=D.pooled.down;
+    const c1s=S('text',{class:'sm',x:x(-38),y:cyy+20,'text-anchor':'middle'},gC);c1s.textContent='scored less';
+    const c2=S('text',{class:'big',x:x(28),y:cyy,'text-anchor':'middle',fill:'var(--lit)'},gC);c2.textContent=D.pooled.up;
+    const c2s=S('text',{class:'sm',x:x(28),y:cyy+20,'text-anchor':'middle'},gC);c2s.textContent='scored more';
+    const px0=x(D.pooled.pct);
+    S('line',{x1:px0,x2:px0,y1:top-20,y2:ay},gP);
+    const pl=S('text',{x:px0,y:top-28,'text-anchor':'middle'},gP);pl.textContent='Together: '+pct(D.pooled.pct);
+  }
+  function step(i){
+    st=i;svg.classList.toggle('s1',i>=1);svg.classList.toggle('s2',i>=2);svg.classList.toggle('s3',i>=3);
+    dots.forEach((c,k)=>{const[a,b]=(i<1?pile:swarm)[k];c.style.transform=`translate(${a}px,${b}px)`;});
+  }
+  draw();
+  return{draw,step};
+}
+
+/* ---------- scene B: scatter ---------- */
+function NoiseScene(host){
+  const svg=S('svg',{role:'img','aria-label':'Scatter plot: normal scoring against change in Christmas scoring'},host);
+  const gR=S('g',{},svg),gA=S('g',{class:'axis'},svg),gD=S('g',{},svg),gL=S('g',{},svg);
+  const extSet=new Set(ext20.map(p=>p.id)),LBL1=['Steve Blake','Vladimir Radmanovic'],LBL2=['Carmelo Anthony','Nikola Jokić','Dwight Howard','Stephen Curry'];
+  const dots=P.map(p=>{const c=S('circle',{class:'sdot',r:5,cx:0,cy:0},gD);hoverable(c,()=>tipPlayer(p));return c;});
+  const labels=[...new Set([...LBL1,...LBL2])].filter(n=>byName[n]).map(n=>{const t=S('text',{class:'sc-label'},gL);t.textContent=n.split(' ').slice(-1)[0];return{n,t};});
+  let W,H,st=0,reg,regl,m;
+  const YS=s=>s>=2?lin(45,-62,m.t,H-m.b):lin(70,-80,m.t,H-m.b);
+  function pos(p,s){const X=s>=2?[13,33]:[0,33],x=lin(X[0],X[1],m.l,W-m.r);return[Math.max(m.l-30,x(p.np)),YS(s)(p.b),p.np<X[0]-.01];}
+  function axes(s){
+    gA.innerHTML='';const X=s>=2?[13,33]:[0,33],x=lin(X[0],X[1],m.l,W-m.r),ay=H-m.b,ys=YS(s),ylo=s>=2?-60:-60,yhi=s>=2?40:60;
+    S('line',{x1:m.l,x2:W-m.r,y1:ay,y2:ay},gA);
+    for(let t=Math.ceil(X[0]/5)*5;t<=X[1];t+=5){S('line',{x1:x(t),x2:x(t),y1:ay,y2:ay+5},gA);const tx=S('text',{x:x(t),y:ay+19,'text-anchor':'middle'},gA);tx.textContent=t;}
+    const xl=S('text',{x:(m.l+W-m.r)/2,y:ay+42,'text-anchor':'middle'},gA);xl.textContent='Normal points per game';
+    for(let t=ylo;t<=yhi;t+=20){S('line',{class:'grid',x1:m.l,x2:W-m.r,y1:ys(t),y2:ys(t),'stroke-opacity':t===0?0:.5},gA);const tx=S('text',{x:m.l-6,y:ys(t)+4,'text-anchor':'end'},gA);tx.textContent=t===0?'0%':pct(t,0);}
+    S('line',{class:'zero',x1:m.l,x2:W-m.r,y1:ys(0),y2:ys(0)},gA);
+  }
+  function draw(){
+    ({W,H}=size(host));svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    m={l:W<520?44:54,r:18,t:16,b:62};
+    const r=W<520?4:5;dots.forEach(c=>c.setAttribute('r',r));
+    gR.innerHTML='';const x0=lin(13,31,m.l,W-m.r);
+    reg=S('rect',{class:'region',x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b},gR);
+    regl=S('text',{class:'region-lbl',x:W-m.r-6,y:m.t+16,'text-anchor':'end'},gR);regl.textContent='Established scorers: 15+ points';
+    axes(st);
+  }
+  function step(i,redraw){
+    st=i;axes(i);
+    reg.style.opacity=i>=2?1:0;regl.style.opacity=i>=2?1:0;
+    if(i>=2){const x=lin(13,33,m.l,W-m.r);reg.setAttribute('x',x(15));reg.setAttribute('width',W-m.r-x(15));}else{reg.setAttribute('x',m.l);reg.setAttribute('width',W-m.l-m.r);}
+    P.forEach((p,k)=>{
+      const c=dots[k],[x,y,out]=pos(p,i);c.style.transform=`translate(${x}px,${y}px)`;
+      const hi=i===0||(i===1&&extSet.has(p.id))||(i===2&&p.np>=D.meta.star_ppg);
+      c.style.fill=hi?(p.b>=0?'var(--lit)':'var(--dim)'):'var(--neutral)';
+      c.style.opacity=out?0:(hi?(i===0?.8:1):(i>=2?.07:.2));c.style.pointerEvents=out?'none':'';
+    });
+    labels.forEach(({n,t})=>{
+      const p=byName[n],[x,y]=pos(p,i),show=(i===1&&LBL1.includes(n))||(i===2&&LBL2.includes(n));
+      t.style.transform=`translate(${x+9}px,${y+4}px)`;t.style.opacity=show?1:0;
+    });
+  }
+  draw();
+  return{draw,step};
+}
+
+/* ---------- scene C: stars lollipop ---------- */
+const STAR_STEPS=[[],['Carmelo Anthony'],['Nikola Jokić','Kyrie Irving'],['LeBron James','Kobe Bryant'],['Dwight Howard','Stephen Curry'],[]];
+function StarsScene(host){
+  const rows=P.filter(p=>p.np>=D.meta.star_ppg).sort((a,b)=>b.b-a.b);
+  const svg=S('svg',{role:'img','aria-label':`Change in Christmas scoring with 95% ranges for ${rows.length} established scorers`},host);
+  const gA=S('g',{class:'axis'},svg),gR=S('g',{},svg);
+  const els=rows.map(p=>{
+    const g=S('g',{class:'row'},gR),cls=p.b>=0?'up':'down';
+    const ci=S('line',{class:'ci '+cls},g),pt=S('circle',{class:'pt '+cls+(p.sig?'':' ring'),r:4.2},g),nm=S('text',{class:'nm'},g),val=S('text',{class:'nm hi',opacity:0},g);
+    nm.textContent=p.name;val.textContent=pct(p.b);
+    const hit=S('rect',{fill:'transparent'},g);hoverable(hit,()=>tipPlayer(p)+`<br><span class="m">95% range ${pct(p.lo)} to ${pct(p.hi)}</span>`);
+    return{p,g,ci,pt,nm,val,hit};
+  });
+  let W,H,m,x,st=0,narrow;
+  function draw(){
+    ({W,H}=size(host));svg.setAttribute('viewBox',`0 0 ${W} ${H}`);narrow=W<560;
+    m={l:narrow?14:136,r:14,t:30,b:46};
+    const lo=Math.min(...rows.map(p=>p.lo))-4,hi=Math.max(...rows.map(p=>p.hi))+26;x=lin(lo,hi,m.l,W-m.r);
+    const rh=(H-m.t-m.b)/rows.length;
+    gA.innerHTML='';const ay=H-m.b+6;
+    S('line',{x1:m.l,x2:W-m.r,y1:ay,y2:ay},gA);
+    for(let t=Math.ceil(lo/25)*25;t<=hi;t+=25){S('line',{class:'grid',x1:x(t),x2:x(t),y1:m.t-6,y2:ay,'stroke-opacity':.4},gA);const tx=S('text',{x:x(t),y:ay+18,'text-anchor':'middle'},gA);tx.textContent=t===0?'0%':pct(t,0);}
+    S('line',{class:'zero',x1:x(0),x2:x(0),y1:m.t-6,y2:ay},gA);
+    const lg=S('text',{class:'legend',x:W-m.r,y:12,'text-anchor':'end'},gA);lg.textContent='Filled dot: clear difference. Hollow: could be chance.';
+    els.forEach((e,i)=>{
+      const y=m.t+rh*(i+.5);
+      e.ci.setAttribute('x1',x(e.p.lo));e.ci.setAttribute('x2',x(e.p.hi));e.ci.setAttribute('y1',y);e.ci.setAttribute('y2',y);
+      e.pt.setAttribute('cx',x(e.p.b));e.pt.setAttribute('cy',y);e.pt.setAttribute('r',Math.min(4.6,rh*.38));
+      e.nm.setAttribute('x',m.l-8);e.nm.setAttribute('y',y+4);e.nm.setAttribute('text-anchor','end');e.nm.style.display=narrow?'none':'';
+      e.val.setAttribute('y',y+4);
+      e.hit.setAttribute('x',0);e.hit.setAttribute('y',y-rh/2);e.hit.setAttribute('width',W);e.hit.setAttribute('height',rh);
+    });
+  }
+  function step(i){
+    st=i;const hl=new Set(STAR_STEPS[i]||[]),any=hl.size>0;
+    els.forEach(e=>{
+      const on=hl.has(e.p.name);
+      e.g.classList.toggle('row-dim',any&&!on);e.pt.classList.toggle('hl-glow',on&&e.p.sig);
+      e.nm.classList.toggle('hi',on);
+      e.val.setAttribute('opacity',on?1:0);
+      if(on){e.val.setAttribute('x',x(e.p.hi)+8);e.val.setAttribute('text-anchor','start');}
+      if(narrow){e.nm.style.display=on?'':'none';if(on){e.nm.setAttribute('x',e.p.b>=0?x(e.p.lo)-8:x(e.p.hi)+8);e.nm.setAttribute('text-anchor',e.p.b>=0?'end':'start');}}
+    });
+  }
+  draw();
+  return{draw,step};
+}
+
+/* ---------- game chart (spotlights + explorer) ---------- */
+function gameChart(host,p,{instant=false}={}){
+  host.innerHTML='';const{W,H}=size(host);
+  const svg=S('svg',{role:'img','aria-label':`${p.name}: points in each Christmas game compared with his normal average that season`,viewBox:`0 0 ${W} ${H}`},host);
+  const n=p.games.length,m={l:30,r:8,t:26,b:26},top=Math.max(20,Math.ceil(Math.max(...p.games.map(g=>g.p),...p.games.map(g=>g.bn||0))*1.12/10)*10);
+  const y=lin(0,top,H-m.b,m.t),slot=(W-m.l-m.r)/n,bw=Math.min(44,slot*.66);
+  for(let t=0;t<=top;t+=top>=50?20:10){S('line',{class:'grid',x1:m.l,x2:W-m.r,y1:y(t),y2:y(t),'stroke-opacity':.45},svg);const tx=S('text',{class:'xl',x:m.l-6,y:y(t)+4,'text-anchor':'end'},svg);tx.textContent=t;}
+  const lg=S('text',{class:'legend',x:m.l,y:12},svg);lg.textContent='Bars: Christmas points. Line: normal that season.';
+  p.games.forEach((g,i)=>{
+    const cx=m.l+slot*(i+.5),up=g.p>(g.bn||0);
+    const bar=S('rect',{class:'gbar '+(up?'up':'down'),x:cx-bw/2,y:y(g.p),width:bw,height:Math.max(1.5,y(0)-y(g.p)),rx:Math.min(6,bw/4)},svg);
+    bar.style.transitionDelay=(instant||reduce)?'0s':(i*60)+'ms';
+    if(g.bn!=null)S('line',{class:'base',x1:cx-bw/2-4,x2:cx+bw/2+4,y1:y(g.bn),y2:y(g.bn)},svg);
+    const v=S('text',{class:'gval',x:cx,y:y(g.p)-6},svg);v.textContent=g.p;
+    const xl=S('text',{class:'xl',x:cx,y:H-8},svg);xl.textContent=n>11?'\u2019'+String(g.y).slice(2):g.y;
+    const hit=S('rect',{x:cx-slot/2,y:m.t-10,width:slot,height:H-m.t-m.b+10,fill:'transparent'},svg);
+    hoverable(hit,()=>`<b>${g.y} \u00b7 ${opp(g.m)}</b>${g.p} points${g.min!=null?' in '+g.min+' min':''}<br><span class="m">Normal that season: ${g.bn!=null?g.bn.toFixed(1):'\u2013'}</span>`);
+  });
+  if(instant||reduce)host.classList.add('bars-now');
+}
+
+/* ---------- spotlights ---------- */
+const SPOT=[
+  {n:'Carmelo Anthony',tag:'The clearest riser',note:p=>{const k=p.games.filter(g=>g.p>=Math.round(p.xp)).length;return `Not one big night: ${k} of his ${p.gp} Christmas games reached ${Math.round(p.xp)} points.`;}},
+  {n:'Nikola Jokić',tag:'Leaning bright',note:p=>`His 56-point triple-double in 2025 was the third-highest Christmas score ever. His range, ${pct(p.lo)} to ${pct(p.hi)}, just touches zero.`},
+  {n:'Dwight Howard',tag:'The biggest drop',note:p=>{const k=p.games.filter(g=>g.p<=11).length;return `${k} of his ${p.gp} Christmas games were 11 points or fewer. His last two, in 2019 and 2021 with the Lakers, were 2 points each.`;}},
+  {n:'Stephen Curry',tag:'A clear dip',note:p=>{const k=p.games.filter(g=>g.p>(g.bn||0)).length;return `In ${k} of ${p.gp} Christmas games he scored more than his average that season.`;}}
+];
+(function(){
+  const host=$('#cards');
+  SPOT.forEach(s=>{
+    const p=byName[s.n];if(!p)return;
+    const c=document.createElement('article');c.className='card';
+    c.innerHTML=`<h3>${p.name}</h3><p class="tag">${s.tag}</p>
+      <div class="stats"><div><b>${p.np.toFixed(1)}</b><span>normal</span></div><div><b class="${p.b>=0?'lit':'dimc'}">${p.xp.toFixed(1)}</b><span>Christmas</span></div><div><b class="${p.b>=0?'lit':'dimc'}">${pct(p.b,0)}</b><span>${p.gp} games</span></div></div>
+      <p class="note">${s.note(p)}</p><div class="gc"></div>`;
+    host.appendChild(c);
+  });
+  once($$('.card'),el=>{el.classList.add('in');},.2);
+  const draw=()=>$$('.card').forEach((c,i)=>{const p=byName[SPOT.filter(s=>byName[s.n])[i].n];gameChart($('.gc',c),p,{instant:c.classList.contains('in')});});
+  draw();scenes.push(draw);
+})();
+
+/* ---------- minutes scatter ---------- */
+(function(){
+  const host=$('#mscatter');
+  function draw(){
+    host.innerHTML='';const{W,H}=size(host);
+    const svg=S('svg',{role:'img','aria-label':'Change in minutes against change in Christmas scoring',viewBox:`0 0 ${W} ${H}`},host);
+    const m={l:54,r:16,t:16,b:56},pts=P.map(p=>({p,mx:(p.mr-1)*100,y:p.b}));
+    const x=lin(-40,50,m.l,W-m.r),y=lin(70,-80,m.t,H-m.b);
+    const ax=S('g',{class:'axis'},svg),ay=H-m.b;
+    S('line',{x1:m.l,x2:W-m.r,y1:ay,y2:ay},ax);
+    for(let t=-40;t<=50;t+=20){const tx=S('text',{x:x(t),y:ay+19,'text-anchor':'middle'},ax);tx.textContent=t===0?'0%':pct(t,0);}
+    for(let t=-60;t<=60;t+=30){S('line',{class:'grid',x1:m.l,x2:W-m.r,y1:y(t),y2:y(t),'stroke-opacity':.4},ax);const tx=S('text',{x:m.l-8,y:y(t)+4,'text-anchor':'end'},ax);tx.textContent=t===0?'0%':pct(t,0);}
+    S('line',{class:'zero',x1:x(0),x2:x(0),y1:m.t,y2:ay},ax);S('line',{class:'zero',x1:m.l,x2:W-m.r,y1:y(0),y2:y(0)},ax);
+    const xl=S('text',{x:(m.l+W-m.r)/2,y:ay+42,'text-anchor':'middle'},ax);xl.textContent='Change in minutes on Christmas';
+    const yl=S('text',{x:14,y:(m.t+ay)/2,'text-anchor':'middle',transform:`rotate(-90 14 ${(m.t+ay)/2})`},ax);yl.textContent='Change in scoring';
+    const n=pts.length,mx=pts.reduce((a,q)=>a+q.mx,0)/n,my=pts.reduce((a,q)=>a+q.y,0)/n;
+    const sxy=pts.reduce((a,q)=>a+(q.mx-mx)*(q.y-my),0),sxx=pts.reduce((a,q)=>a+(q.mx-mx)**2,0),b1=sxy/sxx,b0=my-b1*mx;
+    const x1=-30,x2=40;S('line',{x1:x(x1),x2:x(x2),y1:y(b0+b1*x1),y2:y(b0+b1*x2),stroke:'var(--fg)','stroke-opacity':.55,'stroke-width':1.5,'stroke-dasharray':'5 5'},svg);
+    pts.forEach(q=>{const c=S('circle',{class:'sdot',r:W<520?3.6:4.6,cx:x(q.mx),cy:y(q.y),fill:q.y>=0?'var(--lit)':'var(--dim)',opacity:.82},svg);hoverable(c,()=>tipPlayer(q.p)+`<br><span class="m">Minutes ${pct(q.mx,0)}</span>`);});
+    const t=S('text',{x:W-m.r-4,y:m.t+18,'text-anchor':'end',fill:'var(--fg)','font-size':14,'font-weight':650},svg);t.textContent=`Correlation: r = ${D.pooled.r_minutes.toFixed(2)}`;
+  }
+  draw();scenes.push(draw);
+})();
+
+/* ---------- explorer ---------- */
+(function(){
+  const tb=$('#tbody'),q=$('#q'),sort=$('#sort'),npmin=$('#npmin'),gpmin=$('#gpmin'),onlysig=$('#onlysig'),panel=$('#panel'),empty=$('#empty');
+  let sel=byName['Carmelo Anthony']||P[0];
+  const sorters={'b-desc':(a,b)=>b.b-a.b,'b-asc':(a,b)=>a.b-b.b,'gp-desc':(a,b)=>b.gp-a.gp||b.b-a.b,'np-desc':(a,b)=>b.np-a.np,'z-desc':(a,b)=>Math.abs(b.z)-Math.abs(a.z)};
+  const maxAbs=Math.max(...P.map(p=>Math.abs(p.b)));
+  function rows(){
+    const t=norm(q.value.trim());
+    return P.filter(p=>(!t||norm(p.name).includes(t))&&p.np>=+npmin.value&&p.gp>=+gpmin.value&&(!onlysig.checked||p.sig)).sort(sorters[sort.value]);
+  }
+  function renderTable(){
+    const list=rows();$('#npout').textContent=npmin.value;
+    tb.innerHTML='';empty.hidden=list.length>0;
+    list.forEach(p=>{
+      const tr=document.createElement('tr');tr.className='r';tr.tabIndex=0;tr.setAttribute('role','button');tr.setAttribute('aria-selected',p===sel);
+      tr.innerHTML=`<td class="nm2">${p.name}${p.sig?' <span class="pill">clear</span>':''}</td><td class="n">${p.gp}</td><td class="n">${p.np.toFixed(1)}</td><td class="n">${p.xp.toFixed(1)}</td><td><div class="bx"><i class="${p.b>=0?'up':'down'}" style="width:${Math.abs(p.b)/maxAbs*50}%"></i></div></td><td class="n">${pct(p.b)}</td>`;
+      const pick=()=>{sel=p;$$('tr.r',tb).forEach(r=>r.setAttribute('aria-selected',r===tr));renderPanel();if(matchMedia('(max-width:900px)').matches)panel.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});};
+      tr.addEventListener('click',pick);tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+      tb.appendChild(tr);
+    });
+  }
+  function renderPanel(){
+    const p=sel,cls=p.b>=0?'lit':'dimc';
+    const verdict=p.sig?`The 95% range, ${pct(p.lo)} to ${pct(p.hi)}, stays ${p.b>=0?'above':'below'} zero. That is a clear difference from a normal night.`:`The 95% range, ${pct(p.lo)} to ${pct(p.hi)}, includes zero. Ordinary variation could explain it.`;
+    panel.innerHTML=`<h3>${p.name}</h3><div class="big ${cls}">${pct(p.b)}</div><p class="verdict">${verdict}</p>
+      <dl><dt>Christmas games</dt><dd>${p.gp}</dd><dt>Christmas points per game</dt><dd>${p.xp.toFixed(1)}</dd><dt>Normal points per game</dt><dd>${p.np.toFixed(1)}</dd><dt>Minutes versus normal</dt><dd>${pct((p.mr-1)*100,0)}</dd></dl><div class="gc"></div>`;
+    gameChart($('.gc',panel),p,{instant:true});
+  }
+  [q,sort,npmin,gpmin,onlysig].forEach(el=>el.addEventListener('input',renderTable));
+  renderTable();renderPanel();scenes.push(renderPanel);
+})();
+
+/* downloads */
+(function(){
+  const f=[['christmas_rankings.csv','Main ranking'],['christmas_rankings_PR_view.csv','Established scorers'],['christmas_rankings_supplement.csv','Intervals and minutes'],['validation_log_final.csv','Validation log']];
+  $('#dl').innerHTML=f.map(([n,l])=>`<a href="data/${n}" download>${l}</a>`).join('');
+})();
+
+/* mount scrollytelling scenes */
+mountScene('#sc-dots','#viz-dots',DotScene);
+mountScene('#sc-noise','#viz-noise',NoiseScene);
+mountScene('#sc-stars','#viz-stars',StarsScene);
+
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>scenes.forEach(f=>f()),180);});
+})();
+</script>
+</body>
+</html>

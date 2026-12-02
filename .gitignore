@@ -1,0 +1,4 @@
+# the raw logs are ~115 MB; the build only needs the slim data/dashboard_data.json
+data/player_game_logs.csv
+__pycache__/
+.DS_Store
